@@ -13,3 +13,15 @@ All communication with the server is is over HTTP using JSON Objects.  The struc
 * [Pc900ProgramStep](https://github.com/gareth-smyth/achiir6500/blob/master/server/PC900ProgramStep.cs)
 * [Pc900ProgramRun](https://github.com/gareth-smyth/achiir6500/blob/master/server/PC900ProgramRun.cs) **NOT IMPLEMENTED**
 
+
+## General Code Structure
+* **Server.cs** - Main entry point into the application, starts a new AchiIr6500Server using a simple NancyBootstrapper then waits for input then quits.
+* **AchiIr6500.cs** - Handles bootstrapping NancyFx, which defers to the single NancyModule, `Controller`.
+* **Controller.cs** - Exposes the endpoints for the API, deferring to either the ProgramStorage or ReflowStation
+* **IsolatedStorageProgramStorage** - Implementation of program storage which stores the servers programs in the users local storage.
+* **InMemoryProgramStorage** - Used in server_test and server_mock for volatile storage of programs.
+* **ReflowStation** - Handles communication between the server and the actual rework station.
+* **MockReflowStation** - Used in server_mock to allow communication without actual connection to a rework station.
+* **Pc900Translator** - Converts the commands issued by the controller into lists of bytes which can be sent to the rework station and provides a delegate which is used to parse the response from the rework station.
+
+
