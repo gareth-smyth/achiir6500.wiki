@@ -6,3 +6,4 @@
 * Seems very unstructured throwing a lot of functionality into the components - probably hurting the ability to test too.
 * css handling is just thrown together
 * No error handling
+* Source mapping is not set up correctly so debugging is a pain
