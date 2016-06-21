@@ -1,9 +1,10 @@
-## TODO
+## Component Structure
+The application is a ReactJS app using events to propagate state.
 
-## Notes
-* No tests
-* Need to sort out getting "watch for changes" working and build seems to take a long time to me so could be something wrong with how it is set up in terms of browserify etc.
-* Seems very unstructured throwing a lot of functionality into the components - probably hurting the ability to test too.
-* css handling is just thrown together
-* No error handling
-* Source mapping is not set up correctly so debugging is a pain
+* Program
+  * ProgramChart
+    * ChartData sparkline - Shows the currently selected chart as a sparkline.
+    * CurrentRun sparkline - Shows the currently running program as a sparkline.
+  * ProgramTableComponent
+    * ProgramToolbar - Holds the buttons used to makes changes to the programs and to run programs.
+    * ChartData datagrid - Shows and allows editing of the chart data returned from the server in a table.
